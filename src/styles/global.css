@@ -1,28 +1,9 @@
-@import 'tailwindcss';
-
-/* Design tokens live here and only here: use these utilities instead of raw hex values in templates. */
-@theme {
-    --font-sans: var(--font-source-sans), 'Source Sans 3', system-ui, sans-serif;
-
-    --color-primary: #1d4ed8;
-    --color-primary-hover: #1e40af;
-    --color-ink: #111827;
-    --color-ink-2: #4b5563;
-    --color-surface: #f3f4f6;
-    --color-line: #d1d5db;
-    --color-bg: #ffffff;
-}
-
-@layer base {
-    html {
-        @apply bg-bg font-sans text-ink antialiased;
-    }
-
-    a {
-        @apply text-primary underline-offset-2 hover:text-primary-hover hover:underline;
-    }
-}
-
-.container-site {
-    @apply mx-auto w-full max-w-5xl px-4 md:px-6;
-}
+/*
+ * The global CSS entry. The order of the two imports is fixed: layers.css declares the cascade layers (`@layer reset, tokens, base,
+ * layout, components, utilities;`) and holds the reset, base, layout primitives and utilities,
+ * tokens.css holds every token the components read. The first `@layer` statement fixes the layer order of every later chunk.
+ * A component's CSS is not imported here: the component imports it itself and the bundler loads it only where the component is used.
+ * Nothing else goes here except what the design needs (fonts). A section with its own page shell: docs/design-system/README.md, "CSS".
+ */
+@import './design-system/layers.css';
+@import './tokens.css';

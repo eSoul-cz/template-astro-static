@@ -1,6 +1,7 @@
 {
     "layers": [
         "general",
-        "framework/astro"
+        "framework/astro",
+        "package/design-system"
     ]
 }

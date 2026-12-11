@@ -19,3 +19,5 @@ playwright-report/
 .DS_Store
 # Local, non-anonymised client material (general/security-and-data.md)
 /_reference/
+# design-system addon: the static Storybook build and the Playwright reports of pnpm run test:a11y
+storybook-static/

@@ -2,6 +2,7 @@
 // Shared <head> (SEO, Open Graph, robots switch) and page frame. Pages pass `title` and `lang`; everything else is optional.
 import { Font } from 'astro:assets';
 
+import { AppSkipLink } from '../components/ui';
 import '../styles/global.css';
 
 interface Props {
@@ -72,12 +73,10 @@ const ogImageUrl = ogImage ? new URL(ogImage, site).href : null;
         {markdownHref && <link rel="alternate" type="text/markdown" href={new URL(markdownHref, site).href} />}
         <slot name="head" />
     </head>
-    <body class="flex min-h-dvh flex-col">
-        <a href="#main" class="sr-only z-50 rounded-md bg-white px-4 py-2 font-semibold focus:not-sr-only focus:fixed focus:top-2 focus:left-2">
-            {skipLabel}
-        </a>
+    <body>
+        <AppSkipLink>{skipLabel}</AppSkipLink>
         <slot name="header" />
-        <main id="main" class="flex-1">
+        <main id="main">
             <slot />
         </main>
         <slot name="footer" />
